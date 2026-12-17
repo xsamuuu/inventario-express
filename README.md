@@ -43,11 +43,12 @@ Si cualquier etapa falla, el pipeline se detiene y **no** se despliega.
 ### Levantar Jenkins local (gratis)
 ```bash
 cd jenkins
+cp .env.example .env      # definir usuario y clave del admin
 docker compose up -d --build
-docker exec jenkins-local cat /var/jenkins_home/secrets/initialAdminPassword
 ```
-Abrir http://localhost:8090 → instalar plugins sugeridos → *New Item* → *Pipeline* →
-*Pipeline script from SCM* → Git → URL del repositorio → Script Path: `Jenkinsfile` → *Build Now*.
+Jenkins queda en http://localhost:8090 con los plugins instalados y el job
+`inventario-express-pipeline` ya creado (Pipeline script from SCM → este repo, rama `main`).
+Iniciar sesión y presionar **Construir ahora**. La app desplegada queda en http://localhost:8081.
 
 ## Estructura
 ```
