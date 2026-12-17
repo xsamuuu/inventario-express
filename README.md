@@ -46,7 +46,7 @@ cd jenkins
 docker compose up -d --build
 docker exec jenkins-local cat /var/jenkins_home/secrets/initialAdminPassword
 ```
-Abrir http://localhost:8080 → instalar plugins sugeridos → *New Item* → *Pipeline* →
+Abrir http://localhost:8090 → instalar plugins sugeridos → *New Item* → *Pipeline* →
 *Pipeline script from SCM* → Git → URL del repositorio → Script Path: `Jenkinsfile` → *Build Now*.
 
 ## Estructura
