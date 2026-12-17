@@ -1,0 +1,25 @@
+{
+  "name": "inventario-express",
+  "version": "1.0.0",
+  "description": "Aplicación web de inventario simulada para el caso de estudio de CI/CD - Técnicas de Despliegue (UTM)",
+  "main": "src/server.js",
+  "scripts": {
+    "start": "node src/server.js",
+    "lint": "eslint src tests",
+    "test": "jest --ci --verbose",
+    "build": "node scripts/build.js"
+  },
+  "author": "Samuel Vladimir Moscoso Avellán, Víctor Hugo Soplín Ramos",
+  "license": "MIT",
+  "dependencies": {
+    "express": "^4.21.2"
+  },
+  "devDependencies": {
+    "eslint": "^8.57.1",
+    "jest": "^29.7.0",
+    "supertest": "^7.0.0"
+  },
+  "jest": {
+    "testEnvironment": "node"
+  }
+}

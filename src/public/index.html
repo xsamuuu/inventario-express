@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Inventario Express</title>
+  <style>
+    body { font-family: Arial, sans-serif; max-width: 720px; margin: 40px auto; padding: 0 16px; color: #222; }
+    h1 { color: #1f4e79; }
+    #estado { padding: 8px 12px; border-radius: 6px; background: #eee; display: inline-block; }
+    #estado.ok { background: #d4edda; color: #155724; }
+    table { width: 100%; border-collapse: collapse; margin-top: 16px; }
+    th, td { border: 1px solid #ccc; padding: 8px; text-align: left; }
+    th { background: #1f4e79; color: #fff; }
+  </style>
+</head>
+<body>
+  <h1>Inventario Express</h1>
+  <p>Estado del sistema: <span id="estado">consultando...</span></p>
+  <h2>Productos</h2>
+  <table>
+    <thead><tr><th>ID</th><th>Producto</th><th>Stock</th></tr></thead>
+    <tbody id="productos"></tbody>
+  </table>
+  <p><small id="version"></small></p>
+  <script>
+    fetch('/health').then(r => r.json()).then(d => {
+      const e = document.getElementById('estado');
+      e.textContent = d.message;
+      if (d.status === 'ok') e.className = 'ok';
+    });
+    fetch('/products').then(r => r.json()).then(list => {
+      document.getElementById('productos').innerHTML = list
+        .map(p => `<tr><td>${p.id}</td><td>${p.name}</td><td>${p.stock}</td></tr>`).join('');
+    });
+    fetch('/version').then(r => r.json()).then(v => {
+      document.getElementById('version').textContent = `Versión ${v.version} - build ${v.build}`;
+    });
+  </script>
+</body>
+</html>

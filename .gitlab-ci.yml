@@ -1,0 +1,40 @@
+# Alternativa equivalente en GitLab CI (plan gratuito, runners compartidos).
+# El pipeline principal del proyecto es el Jenkinsfile.
+stages: [validate, install, test, build, docker, deploy]
+
+default:
+  image: node:20-alpine
+
+validate:
+  stage: validate
+  script:
+    - test -f package.json && test -f Dockerfile
+    - node --check src/app.js
+
+install:
+  stage: install
+  script: [npm ci]
+  artifacts: { paths: [node_modules/], expire_in: 1 hour }
+
+test:
+  stage: test
+  script: [npm run lint, npm test]
+
+build:
+  stage: build
+  script: [npm run build]
+  artifacts: { paths: [dist/] }
+
+docker_build:
+  stage: docker
+  image: docker:27
+  services: [docker:27-dind]
+  script:
+    - docker build -t inventario-express:$CI_COMMIT_SHORT_SHA .
+
+deploy_test:
+  stage: deploy
+  script:
+    - echo "Desplegando inventario-express:$CI_COMMIT_SHORT_SHA en ambiente de pruebas..."
+    - echo "Despliegue simulado completado"
+  environment: { name: pruebas }
