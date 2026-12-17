@@ -6,7 +6,7 @@
   "scripts": {
     "start": "node src/server.js",
     "lint": "eslint src tests",
-    "test": "jest --ci --verbose",
+    "test": "jest --ci --verbose --colors=false",
     "build": "node scripts/build.js"
   },
   "author": "Samuel Vladimir Moscoso Avellán, Víctor Hugo Soplín Ramos",
@@ -20,6 +20,9 @@
     "supertest": "^7.0.0"
   },
   "jest": {
-    "testEnvironment": "node"
+    "testEnvironment": "node",
+    "modulePathIgnorePatterns": [
+      "<rootDir>/dist/"
+    ]
   }
 }

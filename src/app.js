@@ -11,7 +11,7 @@ app.use(express.static(path.join(__dirname, 'public')));
 app.get('/health', (req, res) => {
   res.status(200).json({
     status: 'ok',
-    message: 'Sistema activo'
+    message: 'Sistema de inventario activo'
   });
 });
 
